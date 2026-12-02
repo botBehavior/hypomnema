@@ -1,0 +1,33 @@
+[package]
+name = "hypomnema"
+version = "0.1.0"
+edition = "2024"
+license = "Apache-2.0"
+description = "A local writing desk for a Zola site, built on Topcoat."
+authors = ["botBehavior"]
+repository = "https://github.com/botBehavior/hypomnema"
+homepage = "https://botbehavior.dev"
+readme = "README.md"
+keywords = ["zola", "topcoat", "cms", "static-site", "writing"]
+categories = ["web-programming", "command-line-utilities"]
+publish = false
+
+[dependencies]
+tokio = { version = "1.51.1", features = ["macros", "rt-multi-thread", "process", "fs", "sync", "time", "net"] }
+topcoat = { version = "=0.12.1", default-features = false, features = ["asset", "discover", "router", "serve", "view", "runtime"] }
+anyhow = "1"
+serde = { version = "1", features = ["derive"] }
+toml = "0.8"
+toml_edit = "0.22"
+nucleo-matcher = "0.3"
+walkdir = "2"
+jiff = "0.2"
+slug = "0.1"
+pulldown-cmark = { version = "0.13", default-features = false }
+trash = "5.4.0"
+
+[profile.dev]
+debug = "line-tables-only"
+
+[profile.dev.package."*"]
+debug = false

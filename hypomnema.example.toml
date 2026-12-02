@@ -1,0 +1,21 @@
+# Copy to hypomnema.toml (gitignored) or point HYPO_CONFIG at your own.
+# The Zola site this desk writes to.
+site = "/path/to/your/zola/site"
+# Where hypomnema listens. Always loopback.
+port = 3400
+
+# Optional: a design surface. Both files are relative to the site root.
+# [design]
+# tokens = "static/tokens.css"    # CSS custom properties, one per line, comments as labels
+# layout = "data/home.toml"       # a [[block]] array your index template renders
+# layout_url = "/"                # the page that layout drives
+
+# Optional: publishing. Without it there's no publish page.
+# [publish]
+# check = "scripts/publish-check.sh"   # your site's leak check: builds `output`, exits non-zero on findings
+# output = "public"
+# author = "Your Name <you@users.noreply.github.com>"   # author AND committer of publish commits
+#
+# [publish.deploy]                      # what runs after the commit (from the site root)
+# command = ["edgepub", "deploy", "public", "--config", "~/.config/edgepub/site.toml"]
+# push = "origin"                       # or: git push origin HEAD:main

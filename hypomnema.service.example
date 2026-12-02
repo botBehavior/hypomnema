@@ -1,0 +1,13 @@
+# systemd --user unit. Copy to ~/.config/systemd/user/hypomnema.service and adjust paths.
+[Unit]
+Description=hypomnema: local writing desk for a Zola site (loopback only)
+
+[Service]
+# The binary refuses non-loopback binds; config names the site and port.
+Environment=HYPO_CONFIG=%h/Projects/hypomnema/hypomnema.toml
+ExecStart=%h/Projects/hypomnema/target/release/hypomnema
+Restart=on-failure
+RestartSec=3
+
+[Install]
+WantedBy=default.target

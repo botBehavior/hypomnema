@@ -1,0 +1,3 @@
+target/
+# Your local config names a real site path; keep it out of git.
+hypomnema.toml
